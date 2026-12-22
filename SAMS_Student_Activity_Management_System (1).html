@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMS | Student Activity Management System</title>
+<style>
+:root{--primary:#3858d6;--primary2:#eef1ff;--ink:#202944;--muted:#78829a;--bg:#f5f7fc;--white:#fff;--line:#e8ebf3;--green:#16865d;--red:#d34d5b;--shadow:0 8px 28px #25345b0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:#172342;color:white;padding:25px 16px;display:flex;flex-direction:column;gap:25px}
+.brand{font-size:21px;font-weight:800;padding:0 12px;letter-spacing:.3px}.brand span{color:#aebcff}
+.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#b7c2df;font-weight:600;margin-top:3px}
+.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#c7d0e7;text-align:left;padding:12px 14px;border-radius:10px;font-weight:600}
+.nav button:hover,.nav button.active{background:#2d3d69;color:white}.nav .ico{display:inline-block;width:25px}
+.sidefoot{margin-top:auto;color:#aab6d2;font-size:12px;padding:10px 12px}
+.main{min-width:0}.topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:5}
+.topbar .right{display:flex;align-items:center;gap:12px}.avatar{width:38px;height:38px;border-radius:50%;background:var(--primary2);color:var(--primary);display:grid;place-items:center;font-weight:800}
+.content{max-width:1250px;margin:auto;padding:28px 32px 50px}.page{display:none}.page.active{display:block}
+h1{font-size:27px;margin:0 0 5px}h2{font-size:18px;margin:0 0 15px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted)}.intro{margin:0 0 22px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:var(--shadow);min-width:0}
+.statlabel{font-size:13px;color:var(--muted)}.stat{font-size:29px;font-weight:800;margin:8px 0 1px}.statnote{font-size:12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--primary2);color:var(--primary);font-weight:700}
+.btn.primary{background:var(--primary);color:white}.btn.danger{background:#fff0f1;color:var(--red)}.btn.small{padding:6px 9px;font-size:12px}
+form{display:grid;gap:9px}label{font-size:13px;font-weight:700;color:#4c5874}
+input,select,textarea{width:100%;border:1px solid #dfe4ef;border-radius:9px;padding:11px 12px;background:white;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #3858d61a}
+textarea{min-height:95px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}.list{display:grid;gap:0}.listrow{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.listrow:last-child{border-bottom:0}
+.listrow strong{display:block}.meta{font-size:12px;color:var(--muted)}.pill{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800;background:var(--primary2);color:var(--primary)}
+.pill.good{background:#e8f7f0;color:var(--green)}.pill.bad{background:#fff0f1;color:var(--red)}
+.empty{padding:20px 0;color:var(--muted);text-align:center}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:700;background:#fafbfe}
+.progress{height:8px;background:#edf0f6;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--primary);border-radius:20px}
+.notice{padding:12px 14px;border-radius:10px;background:#fff8e8;color:#87651c;font-size:13px;margin-top:15px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.mobilebrand{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:12px;gap:10px}.brand{display:none}.nav{display:flex;overflow-x:auto}.nav button{white-space:nowrap;padding:10px}.nav .ico{width:auto;margin-right:5px}.sidefoot{display:none}.topbar{height:60px;padding:0 18px}.content{padding:22px 18px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.two,.three{grid-template-columns:1fr}.content{padding:18px 13px}.cards{gap:9px}.card{padding:14px}.stat{font-size:24px}h1{font-size:23px}.formgrid{grid-template-columns:1fr}.topbar{padding:0 13px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">SAMS<span> Portal</span><small>STUDENT ACTIVITY MANAGEMENT</small></div>
+  <nav class="nav" id="navigation">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="profile"><span class="ico">♙</span>My Profile</button>
+    <button data-page="attendance"><span class="ico">✓</span>Attendance</button>
+    <button data-page="assignments"><span class="ico">▤</span>Assignments</button>
+    <button data-page="timetable"><span class="ico">▦</span>Timetable</button>
+    <button data-page="results"><span class="ico">▣</span>Results</button>
+    <button data-page="notes"><span class="ico">✎</span>Study Notes</button>
+    <button data-page="events"><span class="ico">☆</span>Events</button>
+  </nav>
+  <div class="sidefoot">Academic project prototype<br>HTML · CSS · JavaScript</div>
+</aside>
+<div class="main">
+<header class="topbar"><strong id="pageTitle">Dashboard</strong><div class="right"><span class="muted" id="topName">Student</span><div class="avatar" id="avatar">S</div></div></header>
+<main class="content">
+<section class="page active" id="dashboard">
+<h1>Good day, <span id="welcomeName">Student</span> 👋</h1><p class="intro">Here is your academic activity overview.</p>
+<div class="cards">
+ <div class="card"><div class="statlabel">Attendance records</div><div class="stat" id="statAttendance">0</div><div class="statnote">Days marked</div></div>
+ <div class="card"><div class="statlabel">Pending assignments</div><div class="stat" id="statTasks">0</div><div class="statnote">Still to complete</div></div>
+ <div class="card"><div class="statlabel">Study notes</div><div class="stat" id="statNotes">0</div><div class="statnote">Saved notes</div></div>
+ <div class="card"><div class="statlabel">Upcoming events</div><div class="stat" id="statEvents">0</div><div class="statnote">Future activities</div></div>
+</div>
+<div class="two">
+ <div class="card"><h2>Assignment overview</h2><div id="dashboardTasks" class="empty">No assignments yet.</div></div>
+ <div class="card"><h2>Quick actions</h2><div class="actions"><button class="btn primary" onclick="showPage('assignments')">＋ Add assignment</button><button class="btn" onclick="showPage('attendance')">Mark attendance</button><button class="btn" onclick="showPage('notes')">Create study note</button></div><div class="notice">Tip: Add your profile details first, then record attendance and assignments.</div></div>
+</div>
+</section>
+<section class="page" id="profile">
+<h1>My Profile</h1><p class="intro">Enter your basic academic information.</p>
+<div class="card"><form id="profileForm">
+<div class="formgrid"><div><label>Full name</label><input id="pName" required placeholder="Enter your name"></div><div><label>Roll number</label><input id="pRoll" placeholder="e.g. 24"></div><div><label>Course / Department</label><input id="pCourse" placeholder="e.g. Computer Engineering"></div><div><label>Year / Semester</label><input id="pYear" placeholder="e.g. Third Year / Sem 5"></div><div><label>Email</label><input id="pEmail" type="email" placeholder="student@example.com"></div><div><label>College name</label><input id="pCollege" placeholder="Enter college name"></div></div>
+<button class="btn primary" type="submit">Save profile</button></form><p class="meta">This profile is stored only in this browser.</p></div>
+</section>
+<section class="page" id="attendance">
+<h1>Attendance Management</h1><p class="intro">Mark and review your daily class attendance.</p>
+<div class="two"><div class="card"><h2>Mark attendance</h2><form id="attendanceForm"><div><label>Date</label><input id="attDate" type="date" required></div><div><label>Subject</label><input id="attSubject" required placeholder="e.g. Data Structures"></div><div><label>Status</label><select id="attStatus"><option>Present</option><option>Absent</option><option>On Leave</option></select></div><button class="btn primary">Save attendance</button></form></div><div class="card"><h2>Attendance summary</h2><div class="stat" id="attendancePercent">0%</div><div class="statnote">Present out of total records</div><div class="progress"><span id="attendanceBar" style="width:0%"></span></div><p class="meta" id="attendanceSummary">No records available.</p></div></div>
+<div class="card" style="margin-top:16px"><h2>Attendance history</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Subject</th><th>Status</th><th>Action</th></tr></thead><tbody id="attendanceRows"></tbody></table></div></div>
+</section>
+<section class="page" id="assignments">
+<h1>Assignments & Homework</h1><p class="intro">Create tasks, add due dates and track completion.</p>
+<div class="two"><div class="card"><h2>Add assignment</h2><form id="taskForm"><div><label>Assignment title</label><input id="taskTitle" required placeholder="e.g. JavaScript practical file"></div><div class="formgrid"><div><label>Subject</label><input id="taskSubject" placeholder="Subject"></div><div><label>Due date</label><input id="taskDue" type="date"></div></div><div><label>Description</label><textarea id="taskDescription" placeholder="Task details (optional)"></textarea></div><button class="btn primary">Add assignment</button></form></div><div class="card"><h2>Task summary</h2><div class="stat" id="taskProgress">0%</div><div class="statnote">Assignments completed</div><div class="progress"><span id="taskBar" style="width:0%"></span></div><p class="meta" id="taskSummary">No assignments added.</p></div></div>
+<div class="card" style="margin-top:16px"><h2>All assignments</h2><div id="taskRows" class="list"></div></div>
+</section>
+<section class="page" id="timetable">
+<h1>Weekly Timetable</h1><p class="intro">Sample timetable for demonstration. Replace it with your college schedule.</p>
+<div class="card tablewrap"><table><thead><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:15–12:15</th><th>12:15–1:15</th></tr></thead><tbody>
+<tr><td>Monday</td><td>Mathematics</td><td>Programming</td><td>Physics</td><td>Practical</td></tr><tr><td>Tuesday</td><td>Database</td><td>Mathematics</td><td>English</td><td>Lab</td></tr><tr><td>Wednesday</td><td>Programming</td><td>Physics</td><td>Database</td><td>Library</td></tr><tr><td>Thursday</td><td>Mathematics</td><td>English</td><td>Programming</td><td>Practical</td></tr><tr><td>Friday</td><td>Physics</td><td>Database</td><td>Mathematics</td><td>Sports</td></tr><tr><td>Saturday</td><td>Project</td><td>Seminar</td><td>Workshop</td><td>Activities</td></tr>
+</tbody></table></div>
+</section>
+<section class="page" id="results">
+<h1>Examination Results</h1><p class="intro">Calculate total marks, percentage, pass/fail status and grade for five subjects.</p>
+<div class="card"><form id="resultForm"><div class="formgrid"><div><label>Student name</label><input id="resultName" placeholder="Student name"></div><div><label>Roll number</label><input id="resultRoll" placeholder="Roll number"></div></div><div class="formgrid" id="markFields"></div><button class="btn primary">Calculate result</button></form><div id="resultOutput" style="margin-top:18px"></div></div>
+</section>
+<section class="page" id="notes">
+<h1>Study Notes</h1><p class="intro">Save important concepts, definitions and revision points.</p>
+<div class="two"><div class="card"><h2>Create a note</h2><form id="noteForm"><div><label>Title</label><input id="noteTitle" required placeholder="e.g. Operating system notes"></div><div><label>Subject</label><input id="noteSubject" placeholder="Subject name"></div><div><label>Note content</label><textarea id="noteContent" required placeholder="Write your study notes..."></textarea></div><button class="btn primary">Save note</button></form></div><div class="card"><h2>Saved notes</h2><div id="noteRows" class="list"></div></div></div>
+</section>
+<section class="page" id="events">
+<h1>College Events & Activities</h1><p class="intro">Keep a record of seminars, workshops, sports and cultural events.</p>
+<div class="two"><div class="card"><h2>Add event</h2><form id="eventForm"><div><label>Event name</label><input id="eventName" required placeholder="e.g. Technical workshop"></div><div class="formgrid"><div><label>Date</label><input id="eventDate" type="date" required></div><div><label>Category</label><select id="eventCategory"><option>Technical</option><option>Sports</option><option>Cultural</option><option>Seminar</option><option>Other</option></select></div></div><div><label>Venue / Details</label><input id="eventVenue" placeholder="Auditorium / Lab 2"></div><button class="btn primary">Add event</button></form></div><div class="card"><h2>Event calendar list</h2><div id="eventRows" class="list"></div></div></div>
+</section>
+</main><footer>Student Activity Management System · Academic Project Prototype</footer>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const read=key=>{try{return JSON.parse(localStorage.getItem('sams_'+key))??[]}catch{return []}};
+const write=(key,data)=>{localStorage.setItem('sams_'+key,JSON.stringify(data));renderAll()};
+const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('pageTitle').textContent=document.querySelector(`[data-page="${id}"]`).textContent.trim();window.scrollTo({top:0,behavior:'smooth'})}
+$('navigation').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+const today=new Date().toISOString().slice(0,10);$('attDate').value=today;$('eventDate').value=today;
+$('markFields').innerHTML=[1,2,3,4,5].map(n=>`<div><label>Subject ${n} marks (out of 100)</label><input type="number" min="0" max="100" step="1" id="mark${n}" required placeholder="0–100"></div>`).join('');
+$('profileForm').addEventListener('submit',e=>{e.preventDefault();const p={name:$('pName').value.trim(),roll:$('pRoll').value.trim(),course:$('pCourse').value.trim(),year:$('pYear').value.trim(),email:$('pEmail').value.trim(),college:$('pCollege').value.trim()};localStorage.setItem('sams_profile',JSON.stringify(p));renderAll();alert('Profile saved successfully.')});
+$('attendanceForm').addEventListener('submit',e=>{e.preventDefault();let a=read('attendance');const item={id:Date.now(),date:$('attDate').value,subject:$('attSubject').value.trim(),status:$('attStatus').value};a=a.filter(x=>!(x.date===item.date&&x.subject.toLowerCase()===item.subject.toLowerCase()));a.unshift(item);write('attendance',a);$('attSubject').value='';alert('Attendance saved.')});
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();let a=read('tasks');a.unshift({id:Date.now(),title:$('taskTitle').value.trim(),subject:$('taskSubject').value.trim(),due:$('taskDue').value,description:$('taskDescription').value.trim(),done:false});write('tasks',a);e.target.reset();alert('Assignment added.')});
+$('noteForm').addEventListener('submit',e=>{e.preventDefault();let a=read('notes');a.unshift({id:Date.now(),title:$('noteTitle').value.trim(),subject:$('noteSubject').value.trim(),content:$('noteContent').value.trim(),date:today});write('notes',a);e.target.reset();alert('Note saved.')});
+$('eventForm').addEventListener('submit',e=>{e.preventDefault();let a=read('events');a.push({id:Date.now(),name:$('eventName').value.trim(),date:$('eventDate').value,category:$('eventCategory').value,venue:$('eventVenue').value.trim()});a.sort((x,y)=>x.date.localeCompare(y.date));write('events',a);e.target.reset();$('eventDate').value=today;alert('Event added.')});
+$('resultForm').addEventListener('submit',e=>{e.preventDefault();const marks=[1,2,3,4,5].map(n=>Number($('mark'+n).value));if(marks.some(x=>!Number.isInteger(x)||x<0||x>100)){alert('Enter whole-number marks between 0 and 100.');return}const total=marks.reduce((a,b)=>a+b,0),pct=total/5,pass=marks.every(x=>x>=35),grade=!pass?'F':pct>=75?'A':pct>=60?'B':pct>=50?'C':'D';$('resultOutput').innerHTML=`<div class="card"><h2>Result summary</h2><div class="three"><div><div class="statlabel">Total marks</div><div class="stat">${total}/500</div></div><div><div class="statlabel">Percentage</div><div class="stat">${pct.toFixed(2)}%</div></div><div><div class="statlabel">Grade</div><div class="stat">${grade}</div></div></div><p><b>${safe($('resultName').value||'Student')}</b> · Roll no: ${safe($('resultRoll').value||'—')}</p><span class="pill ${pass?'good':'bad'}">${pass?'PASS':'FAIL'}</span><p class="meta">Passing rule: minimum 35 marks in every subject. Grade scale: A ≥ 75%, B ≥ 60%, C ≥ 50%, otherwise D (if passed).</p></div>`});
+function removeRecord(key,id){if(confirm('Delete this record?'))write(key,read(key).filter(x=>x.id!==id))}
+function toggleTask(id){write('tasks',read('tasks').map(t=>t.id===id?{...t,done:!t.done}:t))}
+function renderAll(){
+const p=JSON.parse(localStorage.getItem('sams_profile')||'{}');const name=p.name||'Student';$('welcomeName').textContent=name;$('topName').textContent=name;$('avatar').textContent=(name[0]||'S').toUpperCase();
+['name','roll','course','year','email','college'].forEach(k=>{if(p[k]!==undefined)$('p'+k[0].toUpperCase()+k.slice(1)).value=p[k]});
+const at=read('attendance'),tasks=read('tasks'),notes=read('notes'),events=read('events');$('statAttendance').textContent=at.length;$('statTasks').textContent=tasks.filter(t=>!t.done).length;$('statNotes').textContent=notes.length;$('statEvents').textContent=events.filter(x=>x.date>=today).length;
+const present=at.filter(x=>x.status==='Present').length,percent=at.length?Math.round(present/at.length*100):0;$('attendancePercent').textContent=percent+'%';$('attendanceBar').style.width=percent+'%';$('attendanceSummary').textContent=`${present} present out of ${at.length} recorded days.`;
+$('attendanceRows').innerHTML=at.length?at.map(x=>`<tr><td>${safe(x.date)}</td><td>${safe(x.subject)}</td><td><span class="pill ${x.status==='Present'?'good':x.status==='Absent'?'bad':''}">${safe(x.status)}</span></td><td><button class="btn danger small" onclick="removeRecord('attendance',${x.id})">Delete</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">No attendance records yet.</td></tr>';
+const done=tasks.filter(t=>t.done).length,taskPct=tasks.length?Math.round(done/tasks.length*100):0;$('taskProgress').textContent=taskPct+'%';$('taskBar').style.width=taskPct+'%';$('taskSummary').textContent=`${done} completed out of ${tasks.length} assignments.`;
+const taskHtml=t=>`<div class="listrow"><div><strong>${safe(t.title)}</strong><div class="meta">${safe(t.subject||'General')} · Due: ${safe(t.due||'Not set')}</div>${t.description?`<div class="meta">${safe(t.description)}</div>`:''}</div><div class="actions"><button class="btn small" onclick="toggleTask(${t.id})">${t.done?'Undo':'Complete'}</button><button class="btn danger small" onclick="removeRecord('tasks',${t.id})">Delete</button></div></div>`;
+$('taskRows').innerHTML=tasks.length?tasks.map(taskHtml).join(''):'<div class="empty">No assignments added yet.</div>';$('dashboardTasks').innerHTML=tasks.filter(t=>!t.done).slice(0,4).map(t=>`<div class="listrow"><div><strong>${safe(t.title)}</strong><div class="meta">${safe(t.subject||'General')} · ${safe(t.due||'No due date')}</div></div><span class="pill">Pending</span></div>`).join('')||'<div class="empty">No pending assignments.</div>';
+$('noteRows').innerHTML=notes.length?notes.map(n=>`<div class="listrow"><div><strong>${safe(n.title)}</strong><div class="meta">${safe(n.subject||'General')} · ${safe(n.date)}</div><div>${safe(n.content)}</div></div><button class="btn danger small" onclick="removeRecord('notes',${n.id})">Delete</button></div>`).join(''):'<div class="empty">No notes saved yet.</div>';
+$('eventRows').innerHTML=events.length?events.map(x=>`<div class="listrow"><div><strong>${safe(x.name)}</strong><div class="meta">${safe(x.date)} · ${safe(x.category)} · ${safe(x.venue)}</div></div><button class="btn danger small" onclick="removeRecord('events',${x.id})">Delete</button></div>`).join(''):'<div class="empty">No events added yet.</div>';
+}
+renderAll();
+</script>
+</body>
+</html>
